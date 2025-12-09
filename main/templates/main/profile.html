@@ -1,0 +1,54 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <!-- HEADER -->
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {{ user.username|first|upper }}
+        </div>
+
+        <h1 class="profile-name">{{ user.username }}'s Profile</h1>
+        <p class="profile-subtext">Manage and update your personal information.</p>
+    </div>
+
+    <!-- PROFILE INFO CARD -->
+    <div class="profile-card">
+        <h2 class="section-title">Profile Information</h2>
+
+        <div class="info-row">
+            <strong>Bio:</strong>
+            <p>{{ profile.bio|default:"No bio added yet." }}</p>
+        </div>
+
+        <div class="info-row">
+            <strong>Location:</strong>
+            <p>{{ profile.location|default:"Not specified" }}</p>
+        </div>
+    </div>
+
+    <!-- EDIT FORM -->
+    <div class="profile-card">
+        <h2 class="section-title">Edit Your Profile</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label class="input-label">Bio:</label>
+            {{ form.bio }}
+
+            <label class="input-label">Location:</label>
+            {{ form.location }}
+
+            <button class="save-btn" type="submit">Save Changes</button>
+            <a href="{% url 'main:assessment_result' %}" class="btn-primary">View Skill Assessment</a>
+
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

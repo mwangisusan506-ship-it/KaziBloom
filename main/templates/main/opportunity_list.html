@@ -1,0 +1,33 @@
+{% extends 'main/base.html' %}
+{% block title %}Opportunities{% endblock %}
+
+{% block content %}
+
+<section class="section text-center">
+    <h2 class="section-heading">Latest Opportunities</h2>
+    <p class="section-description">
+        Browse digital work tasks, entry-level gigs, training programs, and skill-building opportunities curated for beginners.
+    </p>
+</section>
+
+<div class="list-grid">
+    {% for o in opportunities %}
+        <a href="{% url 'main:opportunity_detail' o.pk %}" class="list-item">
+            <h3 class="list-title">{{ o.title }}</h3>
+
+            {% if o.description %}
+                <p class="list-sub">{{ o.description|truncatewords:15 }}</p>
+            {% endif %}
+
+            {% if o.category %}
+                <span class="list-category">{{ o.category.title }}</span>
+            {% else %}
+                <span class="list-category text-muted">General Opportunity</span>
+            {% endif %}
+        </a>
+    {% empty %}
+        <p class="text-center text-muted">No opportunities available yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

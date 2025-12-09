@@ -1,0 +1,61 @@
+{% extends 'main/base.html' %}
+{% block title %}
+  {% if form.instance.pk %}Edit Category{% else %}Add Category{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<section class="section text-center">
+    <h2 class="section-heading">
+        {% if form.instance.pk %}
+            Edit Skill Category
+        {% else %}
+            Add New Skill Category
+        {% endif %}
+    </h2>
+
+    <p class="section-description">
+        {% if form.instance.pk %}
+            Update the category information below.
+        {% else %}
+            Fill in the details to add a new skill to KaziBloom.
+        {% endif %}
+    </p>
+</section>
+
+<div class="card mx-auto p-4 shadow-sm" style="max-width: 800px;">
+    <form method="post" class="text-start">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+          {{ form.title.label_tag }}
+          {{ form.title }}
+        </div>
+        
+        <div class="mb-3">
+          {{ form.description.label_tag }}
+          {{ form.description }}
+        </div>
+
+        <div class="mb-3">
+          {{ form.recommended_tools.label_tag }}
+          {{ form.recommended_tools }}
+        </div>
+
+        <div class="mb-3">
+          {{ form.resources_text.label_tag }}
+          {{ form.resources_text }}
+        </div>
+
+        <div class="d-flex justify-content-start gap-3 mt-4">
+            <button type="submit" class="btn btn-primary px-4">
+                Save
+            </button>
+            <a href="{% url 'main:category_list' %}" class="btn btn-outline-secondary px-4">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

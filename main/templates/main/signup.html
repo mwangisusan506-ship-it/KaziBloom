@@ -1,0 +1,88 @@
+{% extends 'main/base.html' %}
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+
+<section class="section text-center">
+    <h2 class="section-heading">Create Your KaziBloom Account</h2>
+    <p class="section-description">
+        Join KaziBloom and start exploring skills, learning resources, and digital opportunities.
+    </p>
+</section>
+
+<div class="card mx-auto p-4 shadow-sm" style="max-width: 550px;">
+
+    <form method="post" class="text-start">
+        {% csrf_token %}
+    
+        {# ---- show any overall form errors first (useful for non-field errors) ---- #}
+        {% if form.non_field_errors or profile_form.non_field_errors %}
+        <div class="alert alert-danger">
+          <ul class="mb-0">
+            {% for err in form.non_field_errors %}
+              <li>{{ err }}</li>
+            {% endfor %}
+            {% for err in profile_form.non_field_errors %}
+              <li>{{ err }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+    
+        <h5 class="fw-bold mb-3 text-primary">Account Information</h5>
+    
+        <div class="mb-3">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+            {{ form.username.errors }}
+        </div>
+    
+        <div class="mb-3">
+            {{ form.email.label_tag }}
+            {{ form.email }}
+            {{ form.email.errors }}
+        </div>
+    
+        <div class="mb-3">
+            {{ form.password1.label_tag }}
+            {{ form.password1 }}
+            {{ form.password1.errors }}
+        </div>
+    
+        <div class="mb-3">
+            {{ form.password2.label_tag }}
+            {{ form.password2 }}
+            {{ form.password2.errors }}
+        </div>
+    
+        <hr>
+    
+        {% if profile_form %}
+            <h5 class="fw-bold mb-3 text-primary">Profile (Optional)</h5>
+    
+            <div class="mb-3">
+                {{ profile_form.bio.label_tag }}
+                {{ profile_form.bio }}
+                {{ profile_form.bio.errors }}
+            </div>
+    
+            <div class="mb-3">
+                {{ profile_form.location.label_tag }}
+                {{ profile_form.location }}
+                {{ profile_form.location.errors }}
+            </div>
+    
+            <hr>
+        {% endif %}
+    
+        <button type="submit" class="btn btn-success w-100 mt-2">Sign Up</button>
+    
+        <p class="text-center mt-3 mb-0">
+            Already registered? <a href="{% url 'login' %}" class="text-primary fw-bold">Login</a>
+        </p>
+    </form>
+    
+
+</div>
+
+{% endblock %}

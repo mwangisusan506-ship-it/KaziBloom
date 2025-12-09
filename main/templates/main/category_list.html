@@ -1,0 +1,36 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Skill Areas{% endblock %}
+
+{% block content %}
+
+<section class="section text-center">
+    <h2 class="section-heading">Explore Skill Areas</h2>
+    <p class="section-description">
+        Choose a digital skill pathway to learn more about tools, learning resources, and how to get started.
+    </p>
+
+    <div class="category-grid">
+        {% for category in categories %}
+        
+        <a href="{% url 'main:category_detail' category.pk %}" class="category-card">
+
+            <div class="category-image-wrapper">
+                <img src="{% static 'main/images/' %}{{ category.image_name }}" 
+                     alt="{{ category.title }}">
+            </div>
+
+            <div class="category-card-body">
+                <h3 class="category-title">{{ category.title }}</h3>
+                <p class="category-description">{{ category.description|truncatewords:18 }}</p>
+            </div>
+
+        </a>
+
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock %}

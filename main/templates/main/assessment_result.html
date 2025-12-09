@@ -1,0 +1,18 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2 class="section-heading">Your Personalized Learning Path</h2>
+
+    <div class="skill-card">
+        <p><strong>Goal:</strong> {{ assessment.goal }}</p>
+        <p><strong>Experience:</strong> {{ assessment.experience_level }}</p>
+        <p><strong>Time Commitment:</strong> {{ assessment.time_commitment }}</p>
+
+        <h3>Recommended Path</h3>
+        <p>→ {{ assessment.recommended_path|linebreaks }}</p>
+    </div>
+
+    <a href="{% url 'main:assessment' %}" class="btn btn-outline">Retake Assessment</a>
+</div>
+{% endblock %}

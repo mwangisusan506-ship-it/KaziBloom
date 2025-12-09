@@ -1,0 +1,45 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <h2 class="dashboard-title text-center">Admin Dashboard</h2>
+    <p class="dashboard-subtitle text-center">Manage the KaziBloom platform easily</p>
+
+    <!-- Stats Cards -->
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <h3>{{ category_count }}</h3>
+            <p>Skill Categories</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ opportunity_count }}</h3>
+            <p>Opportunities</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ user_count }}</h3>
+            <p>Registered Users</p>
+        </div>
+    </div>
+    
+
+    <!-- Management Buttons -->
+    <div class="dashboard-actions">
+
+        <a href="{% url 'main:category_add' %}" class="dash-btn primary">Add Category</a>
+        <a href="{% url 'main:category_list' %}" class="dash-btn">View All Categories</a>
+
+        <a href="{% url 'main:opportunity_add' %}" class="dash-btn primary">Add Opportunity</a>
+        <a href="{% url 'main:opportunity_list' %}" class="dash-btn">View All Opportunities</a>
+
+    </div>
+
+</div>
+
+{% endblock %}

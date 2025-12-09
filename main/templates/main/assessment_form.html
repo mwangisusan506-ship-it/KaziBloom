@@ -1,0 +1,14 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2 class="section-heading">Skill Assessment</h2>
+    <p>Answer a few questions and get a personalized learning path.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Generate My Path</button>
+    </form>
+</div>
+{% endblock %}

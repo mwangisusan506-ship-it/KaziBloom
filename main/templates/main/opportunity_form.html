@@ -1,0 +1,62 @@
+{% extends 'main/base.html' %}
+{% block title %}
+  {% if form.instance.pk %}Edit Opportunity{% else %}Add Opportunity{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<section class="section text-center">
+    <h2 class="section-heading">
+        {% if form.instance.pk %}
+            Edit Opportunity
+        {% else %}
+            Add New Opportunity
+        {% endif %}
+    </h2>
+
+    <p class="section-description">
+        {% if form.instance.pk %}
+            Update the details for this opportunity.
+        {% else %}
+            Fill out the form below to add a new opportunity for KaziBloom users.
+        {% endif %}
+    </p>
+</section>
+
+<div class="card mx-auto p-4 shadow-sm" style="max-width: 800px;">
+    <form method="post" class="text-start">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            {{ form.title.label_tag }}  
+            {{ form.title }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.category.label_tag }}
+            {{ form.category }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.apply_link.label_tag }}
+            {{ form.apply_link }}
+        </div>
+
+        <div class="d-flex justify-content-start gap-3 mt-4">
+            <button type="submit" class="btn btn-primary px-4">
+                Save
+            </button>
+
+            <a href="{% url 'main:opportunity_list' %}" class="btn btn-outline-secondary px-4">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

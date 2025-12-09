@@ -1,0 +1,102 @@
+{% extends 'main/base.html' %}
+{% block title %}{{ opportunity.title }}{% endblock %}
+
+{% block content %}
+
+
+<header class="skill-hero">
+    <div class="skill-hero-content">
+
+        <div class="skill-icon"></div>
+
+        <h1 class="skill-hero-title">{{ opportunity.title }}</h1>
+
+        <p class="skill-hero-desc">
+            Learn more about this opportunity and take the next step in your digital skills journey.
+        </p>
+    </div>
+</header>
+
+
+
+<div class="skill-content">
+
+
+    <section class="skill-card">
+        <h2 class="card-title">Description</h2>
+        <p>{{ opportunity.description }}</p>
+    </section>
+
+
+    <section class="skill-card">
+        <h2 class="card-title">Opportunity Details</h2>
+
+        <div class="op-meta-detail">
+
+            {% if opportunity.organization %}
+                <p class="op-detail-item"> <strong>Organization:</strong> {{ opportunity.organization }}</p>
+            {% endif %}
+
+            {% if opportunity.location %}
+                <p class="op-detail-item"> <strong>Location:</strong> {{ opportunity.location }}</p>
+            {% endif %}
+
+            {% if opportunity.difficulty %}
+                <p class="op-detail-item"> <strong>Difficulty:</strong> {{ opportunity.difficulty }}</p>
+            {% endif %}
+
+            {% if opportunity.time_required %}
+                <p class="op-detail-item"> <strong>Time Required:</strong> {{ opportunity.time_required }}</p>
+            {% endif %}
+
+        </div>
+    </section>
+
+  
+    {% if opportunity.category %}
+    <section class="skill-card">
+        <h2 class="card-title">Category</h2>
+        <p>{{ opportunity.category.title }}</p>
+    </section>
+    {% endif %}
+
+ 
+    {% if opportunity.apply_link %}
+    <section class="skill-card">
+        <h2 class="card-title">Apply / More Info</h2>
+        <a href="{{ opportunity.apply_link }}" target="_blank" class="task-btn">
+            Apply Now →
+        </a>
+    </section>
+    {% endif %}
+
+
+    <section class="skill-card">
+        <p class="text-muted">Posted on: {{ opportunity.created_at|date:"F j, Y" }}</p>
+    </section>
+
+</div>
+
+
+
+
+
+<div class="d-flex justify-content-center gap-3 mb-5">
+
+    {% if user.is_staff %}
+        <a href="{% url 'main:opportunity_edit' opportunity.pk %}" class="btn btn-primary px-4">
+            Edit
+        </a>
+
+        <a href="{% url 'main:opportunity_delete' opportunity.pk %}" class="btn btn-danger px-4">
+            Delete
+        </a>
+    {% endif %}
+
+    <a href="{% url 'main:opportunity_list' %}" class="btn btn-outline-secondary px-4">
+        Back to Opportunities
+    </a>
+
+</div>
+
+{% endblock %}

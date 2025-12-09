@@ -1,0 +1,62 @@
+{% extends 'main/base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+
+<section class="hero-section">
+  <div class="hero-content">
+    <h1 class="hero-title">Unlock Your Digital Skills and Opportunities</h1>
+    <p class="hero-subtext">
+      KaziBloom helps you discover skill areas, access training resources, and connect with real digital work opportunities.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="{% url 'main:category_list' %}" class="btn-primary">Explore Skills</a>
+      <a href="{% url 'main:opportunity_list' %}" class="btn-outline">Browse Opportunities</a>
+      <a href="{% url 'main:assessment' %}" class="btn-primary">
+ Take Skill Assessment</a>
+    
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <h2 class="section-heading">Skill Areas</h2>
+  <p class="section-description">Choose a digital skill pathway and begin your learning journey.</p>
+
+  <div class="card-grid">
+    {% for category in categories %}
+      <a href="{% url 'main:category_detail' category.pk %}" class="card">
+        <div class="card-body">
+          <h3 class="card-title">{{ category.title }}</h3>
+          <p class="card-text">{{ category.description|truncatewords:15 }}</p>
+        </div>
+      </a>
+    {% empty %}
+      <p>No skill categories available yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="latest-opps-wrapper">
+<section class="section">
+  <h2 class="section-heading">Latest Opportunities</h2>
+  <p class="section-description">Browse simple digital tasks, gigs, training programs and internships.</p>
+</div>
+
+  <div class="list-grid">
+    {% for opp in opportunities %}
+      <a href="{% url 'main:opportunity_detail' opp.pk %}" class="list-item">
+        <h3 class="list-title">{{ opp.title }}</h3>
+        <p class="list-sub">{{ opp.description|truncatewords:12 }}</p>
+        <span class="list-category">{{ opp.category }}</span>
+      </a>
+    {% empty %}
+      <p>No opportunities available yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}
